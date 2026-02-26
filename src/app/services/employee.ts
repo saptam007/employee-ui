@@ -17,7 +17,7 @@ export class EmployeeService {
     return this.http.get<Employee[]>(this.baseUrl);
   }
 
-  delete(id: number) {
-    return this.http.delete(`${this.baseUrl}/${id}`);
-  }
+delete(id: number) {
+  return this.http.delete<string>(`${this.baseUrl}/${id}`);
+}
 }
