@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Aisha Roy", "email": "aisha.roy@example.com", "salary": 65000 },
+  { "id": 2, "name": "Jonas Patel", "email": "jonas.patel@example.com", "salary": 72000 },
+  { "id": 3, "name": "Li Wei", "email": "li.wei@example.com", "salary": 58000 },
+  { "id": 4, "name": "Maria Garcia", "email": "maria.garcia@example.com", "salary": 81000 },
+  { "id": 5, "name": "Oluwatobi Adebayo", "email": "tobi.adebayo@example.com", "salary": 69000 }
+]

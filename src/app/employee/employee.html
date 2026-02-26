@@ -1,0 +1,74 @@
+<div class="container">
+  <div class="card">
+    <h2>Employee Form</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <div>
+        <label>Name</label>
+        <input type="text" formControlName="name" />
+        <span *ngIf="formControls['name'].touched && formControls['name'].hasError('required')" style="color: red; font-size: 0.875rem;">
+          Name is required
+        </span>
+      </div>
+
+      <div>
+        <label>Email</label>
+        <input type="email" formControlName="email" />
+        <span *ngIf="formControls['email'].touched && formControls['email'].hasError('required')" style="color: red; font-size: 0.875rem;">
+          Email is required
+        </span>
+        <span *ngIf="formControls['email'].touched && formControls['email'].hasError('email')" style="color: red; font-size: 0.875rem;">
+          Invalid email format
+        </span>
+      </div>
+
+      <div>
+        <label>Salary</label>
+        <input type="number" formControlName="salary" />
+        <span *ngIf="formControls['salary'].touched && formControls['salary'].hasError('required')" style="color: red; font-size: 0.875rem;">
+          Salary is required
+        </span>
+        <span *ngIf="formControls['salary'].touched && formControls['salary'].hasError('min')" style="color: red; font-size: 0.875rem;">
+          Salary should within range
+        </span>
+      </div>
+
+      <button type="submit" [disabled]="form.invalid || loading">
+        {{ loading ? 'Saving...' : 'Save Employee' }}</button>
+
+    </form>
+
+    <div *ngIf="errorMessage" style="color: red; margin-top: 10px;">
+      {{ errorMessage }}
+    </div>
+
+    <hr>
+
+    <h2>Employee List</h2>
+
+    <table border="1" cellpadding="8">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Salary</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let emp of employees; trackBy: trackById">
+          <td>{{ emp.id }}</td>
+          <td>{{ emp.name }}</td>
+          <td>{{ emp.email }}</td>
+          <td>{{ emp.salary }}</td>
+          <td>
+            <button (click)="deleteEmployee(emp.id!)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
